@@ -160,6 +160,7 @@
 <script>
 var unlocked = false;
 var REDEEM_URL = 'https://zwnxnvtjbhnendljckqt.supabase.co/functions/v1/redeem';
+var gatedMode = false;
 var calculated = false;
 var currentLang = 'zh';
 
@@ -210,6 +211,7 @@ var translations = {
     proItem3: '留俾後人嘅金額（可調）',
     proCta: '解鎖 Pro 版 →',
     proPrice: '輸入優惠碼免費解鎖 · 12月16日前有效',
+    proPriceFree: '免費解鎖（測試期）',
     rFuture: '退休時預計累積本金',
     rNeeded: '需要本金（退休後每年攞 4%、本金唔郁）',
     rDiff: '多出／尚欠',
@@ -285,6 +287,7 @@ var translations = {
     proItem3: 'Amount to leave to heirs (adjustable)',
     proCta: 'Unlock Pro →',
     proPrice: 'Enter promo code to unlock free · valid until Dec 16',
+    proPriceFree: 'Free unlock (testing period)',
     rFuture: 'Projected principal at retirement',
     rNeeded: 'Principal needed (withdraw 4% a year, principal intact)',
     rDiff: 'Surplus / Shortfall',
@@ -388,6 +391,12 @@ async function redeemCode(code, silent) {
 }
 
 async function unlock() {
+  if (!gatedMode) {
+    unlocked = true;
+    try { localStorage.setItem('fire_calc_unlocked', '1'); } catch(e) {}
+    showPro();
+    return;
+  }
   const input = document.getElementById('promoInput');
   const code = (input ? input.value : '').trim();
   if (!code) { alert(t('promoPrompt')); return; }
@@ -537,8 +546,19 @@ function calcPro() {
   try { if (localStorage.getItem('fire_calc_unlocked') === '1') { unlocked = true; showPro(); } } catch(e) {}
   try {
     const params = new URLSearchParams(window.location.search);
-    const urlCode = params.get('code');
-    if (urlCode && !unlocked) { redeemCode(urlCode, true); }
+    if (params.has('code')) {
+      gatedMode = true;
+      const urlCode = params.get('code');
+      if (urlCode) {
+        const input = document.getElementById('promoInput');
+        if (input) input.value = urlCode;
+        if (!unlocked) { redeemCode(urlCode, true); }
+      }
+    } else {
+      const input = document.getElementById('promoInput');
+      if (input) input.style.display = 'none';
+      document.querySelectorAll('[data-i18n="proPrice"]').forEach(function(el) { el.textContent = t('proPriceFree'); });
+    }
   } catch(e) {}
 })();
 </script>
