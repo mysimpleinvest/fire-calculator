@@ -54,6 +54,7 @@
   .pro-item .lock { font-size:14px; }
   .pro-cta { display:block; text-align:center; background:var(--gold); color:#fff; padding:13px; border-radius:10px; font-size:16px; font-weight:700; margin-top:14px; cursor:pointer; }
   .pro-price { text-align:center; font-size:12px; color:#c7d6f5; margin-top:8px; }
+  .pro-note { text-align:center; font-size:11.5px; color:#9fb3d9; margin-top:6px; }
 
   #proSection { display:none; }
   .pro-tag { display:inline-block; background:var(--gold); color:#fff; font-size:10px; font-weight:700; padding:2px 7px; border-radius:20px; margin-left:6px; vertical-align:middle; }
@@ -150,6 +151,7 @@
     <input type="email" id="emailInput" autocomplete="email" placeholder="你的 email / Your email" style="width:100%; padding:11px 12px; border:1px solid rgba(255,255,255,.3); border-radius:8px; font-size:16px; margin-top:14px; box-sizing:border-box; text-align:center; background:rgba(255,255,255,.08); color:#fff;">
     <div class="pro-cta" onclick="unlock()" data-i18n="proCta">解鎖 Pro 版 →</div>
     <p class="pro-price" data-i18n="proPrice">輸入 email 免費解鎖（測試期）</p>
+    <p class="pro-note" data-i18n="emailNote">請用你真正擁有、常用嘅 email —— 日後 Pro 資格會綁定返呢個 email</p>
   </div>
 
   <div id="unlockedNote" style="display:none;">
@@ -210,6 +212,7 @@ var translations = {
     proItem3: '留俾後人嘅金額（可調）',
     proCta: '解鎖 Pro 版 →',
     proPrice: '輸入 email 免費解鎖（測試期）',
+    emailNote: '請用你真正擁有、常用嘅 email —— 日後 Pro 資格會綁定返呢個 email',
     rFuture: '退休時預計累積本金',
     rNeeded: '需要本金（退休後每年攞 4%、本金唔郁）',
     rDiff: '多出／尚欠',
@@ -285,6 +288,7 @@ var translations = {
     proItem3: 'Amount to leave to heirs (adjustable)',
     proCta: 'Unlock Pro →',
     proPrice: 'Enter your email to unlock free (testing)',
+    emailNote: 'Use an email you actually own — your future Pro access will be tied to it',
     rFuture: 'Projected principal at retirement',
     rNeeded: 'Principal needed (withdraw 4% a year, principal intact)',
     rDiff: 'Surplus / Shortfall',
