@@ -65,7 +65,7 @@
     <div class="section-title" data-i18n="secBasic">基本資料</div>
     <div class="field"><label data-i18n="age">現在年齡</label><div class="field-row"><input id="age" type="number" value="27"><span class="unit" data-i18n="unitYears">歲</span></div></div>
     <div class="field"><label data-i18n="retireAge">計劃退休年齡</label><div class="field-row"><input id="retireAge" type="number" value="45"><span class="unit" data-i18n="unitYears">歲</span></div></div>
-    <div class="field"><label data-i18n="asset">現有儲蓄</label><div class="field-hint" data-i18n="hintAsset">而家已經儲咗幾多錢（現金、股票、MPF 等，唔計自住樓）</div><div class="field-row"><input id="asset" type="number" value="100000"><span class="unit" data-i18n="unitHKD">港幣</span></div></div>
+    <div class="field"><label data-i18n="asset">現有儲蓄</label><div class="field-hint" data-i18n="hintAsset">而家已經儲咗幾多錢（現金、股票、退休金等，唔計自住樓）</div><div class="field-row"><input id="asset" type="number" value="100000"><span class="unit" data-i18n="unitHKD">港幣</span></div></div>
   </div>
 
   <div class="card">
@@ -92,7 +92,7 @@
       <p style="margin:0 0 8px;" data-i18n-html="detailP1">退休前同退休後，你嘅投資策略唔同：</p>
       <p style="margin:0 0 8px;" data-i18n-html="detailP2">退休前（儲錢階段）：你仲有收入、可以承受風險博高回報，所以用<b>你自己輸入嘅回報率</b>，計你退休時儲到幾多錢。</p>
       <p style="margin:0 0 8px;" data-i18n-html="detailP3">退休後（使錢階段）：你冇咗收入、要穩陣保命，所以改用固定嘅<b>4% 提領</b>。</p>
-      <p style="margin:0 0 8px;" data-i18n-html="detailP4">4% 係<b>國際通用嘅退休提領標準</b>（Trinity Study）。意思係：假設退休後投資回報跌到 4%，你每年只攞 4% 出嚟使——回報同提領互相抵消，<b>本金唔郁</b>，可以一直攞落去。想攞得更多、食埋本金（本金慢慢遞減），就用 Pro 版。</p>
+      <p style="margin:0 0 8px;" data-i18n-html="detailP4">4% 係<b>國際通用嘅退休提領標準</b>（Trinity Study）。意思係：假設退休後投資回報跌到 4%，你每年只攞 4% 出嚟使——回報同提領互相抵消，<b>本金大致唔郁</b>，可以一直攞落去。<b>⚠️ 注意：4% 係歷史統計（約 95% 成功率、30 年），唔係 100% 保證——遇著極差市況，本金仍可能下跌。</b>想攞得更多、食埋本金（本金慢慢遞減），就用 Pro 版。</p>
       <p style="margin:0;" data-i18n-html="detailP5">簡單嚟講：退休前用你揀嘅回報率（博緊）；退休後轉保守，改用固定 4%（只攞回報、唔食本金）。</p>
     </div>
   </details>
@@ -128,7 +128,7 @@
         <div class="conclusion" id="rConclusion"></div>
       </div>
     </div>
-    <p class="hint" data-i18n="hintRule">「留本金」＝ 只攞 4% 回報，本金永遠唔郁；「食本金」＝ 攞得更多，但本金會慢慢用晒（Pro 版）。</p>
+    <p class="hint" data-i18n="hintRule">「留本金」＝ 只攞 4% 回報，本金大致唔郁；「食本金」＝ 攞得更多，但本金會慢慢用晒（Pro 版）。</p>
   </div>
 
   <div class="pro-box" id="proBox">
@@ -178,7 +178,7 @@ var translations = {
     hintStartSalary: '你而家每個月稅後（實際入袋）人工幾多',
     hintSavingsRate: '每月儲起人工嘅幾多 %（20% = 月薪3萬儲6千）',
     hintSalaryGrowth: '每年人工升幾多 %（通常 2–5%）',
-    hintAsset: '而家已經儲咗幾多錢（現金、股票、MPF 等，唔計自住樓）',
+    hintAsset: '而家已經儲咗幾多錢（現金、股票、退休金等，唔計自住樓）',
     hintRate: '退休前你嘅錢每年大概賺幾多 %（例：5%）',
     hintExpense: '退休後你每月要花幾多錢（生活費、水電、醫療等）',
     withdrawNote: '退休後改用固定 <b>4%</b> 提領（唔係用你上面輸入嘅回報率）——退休後冇收入、要穩陣，假設回報跌到 4%，每年只攞 4% 出嚟使，本金唔郁。',
@@ -189,7 +189,7 @@ var translations = {
     detailP1: '退休前同退休後，你嘅投資策略唔同：',
     detailP2: '退休前（儲錢階段）：你仲有收入、可以承受風險博高回報，所以用<b>你自己輸入嘅回報率</b>，計你退休時儲到幾多錢。',
     detailP3: '退休後（使錢階段）：你冇咗收入、要穩陣保命，所以改用固定嘅<b>4% 提領</b>。',
-    detailP4: '4% 係<b>國際通用嘅退休提領標準</b>（Trinity Study）。意思係：假設退休後投資回報跌到 4%，你每年只攞 4% 出嚟使——回報同提領互相抵消，<b>本金唔郁</b>，可以一直攞落去。想攞得更多、食埋本金（本金慢慢遞減），就用 Pro 版。',
+    detailP4: '4% 係<b>國際通用嘅退休提領標準</b>（Trinity Study）。意思係：假設退休後投資回報跌到 4%，你每年只攞 4% 出嚟使——回報同提領互相抵消，<b>本金大致唔郁</b>，可以一直攞落去。<b>⚠️ 注意：4% 係歷史統計（約 95% 成功率、30 年），唔係 100% 保證——遇著極差市況，本金仍可能下跌。</b>想攞得更多、食埋本金（本金慢慢遞減），就用 Pro 版。',
     detailP5: '簡單嚟講：退休前用你揀嘅回報率（博緊）；退休後轉保守，改用固定 4%（只攞回報、唔食本金）。',
     calcBtn: '計一計',
     proTitle: '🔓 進階功能（Pro）',
@@ -216,7 +216,7 @@ var translations = {
     proVerdictNo: '⚠️ 差 ',
     conclZero: '💡 <b>食晒本金（留 $0）</b>：你唔使留錢俾後人，所以需要本金最少。但代價係：如果長命過 {age} 歲，就會冇錢。',
     conclLegacy: '💡 <b>留 {legacy} 俾後人</b>：你需要喺退休時多準備 {extra}（呢筆錢喺 {age} 歲時會連本帶利變成 {legacy}）。留得越多，需要本金越多。',
-    hintRule: '「留本金」＝ 只攞 4% 回報，本金永遠唔郁；「食本金」＝ 攞得更多，但本金會慢慢用晒（Pro 版）。',
+    hintRule: '「留本金」＝ 只攞 4% 回報，本金大致唔郁；「食本金」＝ 攞得更多，但本金會慢慢用晒（Pro 版）。',
     alertFillAll: '請填齊所有數字',
     alertRetireAge: '退休年齡要大過現在年齡',
     alertFillPro: '請填齊 Pro 嘅壽命、通脹同遺產金額',
@@ -250,7 +250,7 @@ var translations = {
     hintStartSalary: 'Your current monthly salary after tax (take-home pay)',
     hintSavingsRate: 'Percentage of salary you save each month (20% = 6,000 on a 30,000 salary)',
     hintSalaryGrowth: 'Annual salary increase % (typically 2–5%)',
-    hintAsset: 'How much you have saved already (cash, stocks, MPF, etc. — not your home)',
+    hintAsset: 'How much you have saved already (cash, stocks, pension, etc. — not your home)',
     hintRate: 'Approx. annual return on your money before retirement (e.g. 5%)',
     hintExpense: 'Your monthly spending after retirement (living, utilities, medical, etc.)',
     withdrawNote: 'After retirement, switch to a fixed <b>4%</b> withdrawal (NOT the return rate you entered above) — with no income you go conservative, assuming returns drop to 4%, so you withdraw only 4% a year and principal stays intact.',
@@ -261,7 +261,7 @@ var translations = {
     detailP1: 'Your investing approach differs before and after retirement:',
     detailP2: 'Before retirement (saving phase): you still have income and can take more risk, so we use <b>the return rate you entered</b> to calculate how much you save by retirement.',
     detailP3: 'After retirement (spending phase): you have no income and need to be safe, so we switch to a fixed <b>4% withdrawal</b>.',
-    detailP4: '4% is an <b>internationally recognized retirement withdrawal standard</b> (from the Trinity Study). It means: assuming your post-retirement returns drop to 4%, you withdraw only 4% each year — return and withdrawal cancel out, so <b>your principal stays intact</b> and you can keep withdrawing forever. To withdraw more and spend down your principal, use the Pro version.',
+    detailP4: '4% is an <b>internationally recognized retirement withdrawal standard</b> (from the Trinity Study). It means: assuming your post-retirement returns drop to 4%, you withdraw only 4% each year — return and withdrawal cancel out, so <b>your principal roughly stays intact</b> and you can keep withdrawing. <b>⚠️ Note: 4% is based on historical data (about 95% success over 30 years), not a guarantee — in extreme markets your principal can still decline.</b> To withdraw more and spend down your principal, use the Pro version.',
     detailP5: 'In short: before retirement you use the return rate you choose (taking risk); after retirement you turn conservative and use a fixed 4% (withdrawing only the returns, not the principal).',
     calcBtn: 'Calculate',
     proTitle: '🔓 Advanced Features (Pro)',
@@ -288,7 +288,7 @@ var translations = {
     proVerdictNo: '⚠️ Short by ',
     conclZero: '💡 <b>Spend all principal (leave $0)</b>: you don\'t need to leave money to heirs, so you need the least principal. But the trade-off: if you live past {age}, you will run out of money.',
     conclLegacy: '💡 <b>Leave {legacy} to heirs</b>: you need to prepare an extra {extra} at retirement (this grows to {legacy} by age {age}). The more you leave, the more principal you need.',
-    hintRule: '"Keep principal" = withdraw only 4%, principal never runs out; "Spend down" = withdraw more, but principal gradually depletes (Pro).',
+    hintRule: '"Keep principal" = withdraw only 4%, principal roughly stays intact; "Spend down" = withdraw more, but principal gradually depletes (Pro).',
     alertFillAll: 'Please fill in all numbers',
     alertRetireAge: 'Retirement age must be greater than current age',
     alertFillPro: 'Please fill in Pro\'s life expectancy, inflation, and legacy amount',
@@ -438,7 +438,7 @@ function renderPro() {
   const rate=ratePct/100;
   const inflation=inflationPct/100;
   const expense=expenseMonthly*12;
-  const rr=(1+rate)/(1+inflation)-1;
+  const rr=(1+0.04)/(1+inflation)-1; // 退休後固定 4% 回報（同免費版一致，唔用退休前 rate）
   const n=lifeAge-retireAge;
 
   const age=parseFloat(document.getElementById('age').value);
