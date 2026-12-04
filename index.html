@@ -147,8 +147,9 @@
     <div class="pro-item"><span class="lock">🔒</span> <span data-i18n="proItem2">通脹因素</span></div>
     <div class="pro-item"><span class="lock">🔒</span> <span data-i18n="proItem3">留俾後人嘅金額（可調）</span></div>
 
+    <input type="text" id="promoInput" maxlength="6" autocapitalize="characters" autocomplete="off" placeholder="優惠碼 / Promo code" style="width:100%; padding:11px 12px; border:1px solid rgba(255,255,255,.3); border-radius:8px; font-size:16px; margin-top:14px; box-sizing:border-box; text-align:center; letter-spacing:2px; text-transform:uppercase; background:rgba(255,255,255,.08); color:#fff;">
     <div class="pro-cta" onclick="unlock()" data-i18n="proCta">解鎖 Pro 版 →</div>
-    <p class="pro-price" data-i18n="proPrice">一次過 $28 · 永久使用 · 冇月費</p>
+    <p class="pro-price" data-i18n="proPrice">輸入優惠碼免費解鎖 · 12月16日前有效</p>
   </div>
 
   <div id="unlockedNote" style="display:none;">
@@ -158,6 +159,7 @@
 
 <script>
 var unlocked = false;
+var REDEEM_URL = 'https://zwnxnvtjbhnendljckqt.supabase.co/functions/v1/redeem';
 var calculated = false;
 var currentLang = 'zh';
 
@@ -207,7 +209,7 @@ var translations = {
     proItem2: '通脹因素',
     proItem3: '留俾後人嘅金額（可調）',
     proCta: '解鎖 Pro 版 →',
-    proPrice: '一次過 $28 · 永久使用 · 冇月費',
+    proPrice: '輸入優惠碼免費解鎖 · 12月16日前有效',
     rFuture: '退休時預計累積本金',
     rNeeded: '需要本金（退休後每年攞 4%、本金唔郁）',
     rDiff: '多出／尚欠',
@@ -232,7 +234,10 @@ var translations = {
     alertLifeAge: '預計壽命要大過退休年齡',
     confirmUnlock: '解鎖 Pro 版（$28 一次過買斷，永久使用）？',
     alertUnlocked: '✅ 已解鎖！而家可以設定「預計壽命」「通脹」同「留俾後人金額」，撳「計一計」睇結果。',
-    unlockedBadge: '✅ 你已解鎖 Pro 功能'
+    unlockedBadge: '✅ 你已解鎖 Pro 功能',
+    promoPrompt: '請輸入優惠碼',
+    promoInvalid: '優惠碼錯誤或已過期',
+    promoError: '連線失敗，請檢查網絡後再試'
   },
   en: {
     title: 'FIRE Calculator',
@@ -279,7 +284,7 @@ var translations = {
     proItem2: 'Inflation factor',
     proItem3: 'Amount to leave to heirs (adjustable)',
     proCta: 'Unlock Pro →',
-    proPrice: 'One-time $28 · Lifetime · No subscription',
+    proPrice: 'Enter promo code to unlock free · valid until Dec 16',
     rFuture: 'Projected principal at retirement',
     rNeeded: 'Principal needed (withdraw 4% a year, principal intact)',
     rDiff: 'Surplus / Shortfall',
@@ -304,7 +309,10 @@ var translations = {
     alertLifeAge: 'Life expectancy must be greater than retirement age',
     confirmUnlock: 'Unlock Pro ($28 one-time, lifetime)?',
     alertUnlocked: '✅ Unlocked! You can now set "Life Expectancy", "Inflation", and "Amount to Leave to Heirs", then tap "Calculate".',
-    unlockedBadge: '✅ You have unlocked Pro features'
+    unlockedBadge: '✅ You have unlocked Pro features',
+    promoPrompt: 'Please enter a promo code',
+    promoInvalid: 'Invalid or expired promo code',
+    promoError: 'Connection failed, please try again'
   }
 };
 
@@ -348,14 +356,34 @@ function toggleLang() {
   applyLang();
 }
 
-function unlock() {
-  if (confirm(t('confirmUnlock'))) {
-    unlocked = true;
-    document.getElementById('proBox').style.display = 'none';
-    document.getElementById('proSection').style.display = 'block';
-    document.getElementById('unlockedNote').style.display = 'block';
-    document.getElementById('proResult').style.display = 'block';
-    alert(t('alertUnlocked'));
+function showPro() {
+  document.getElementById('proBox').style.display = 'none';
+  document.getElementById('proSection').style.display = 'block';
+  document.getElementById('unlockedNote').style.display = 'block';
+  document.getElementById('proResult').style.display = 'block';
+}
+
+async function unlock() {
+  const input = document.getElementById('promoInput');
+  const code = (input ? input.value : '').trim();
+  if (!code) { alert(t('promoPrompt')); return; }
+  try {
+    const res = await fetch(REDEEM_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ code: code.trim() })
+    });
+    const data = await res.json();
+    if (data.ok) {
+      unlocked = true;
+      try { localStorage.setItem('fire_calc_unlocked', '1'); } catch(e) {}
+      showPro();
+      alert(t('alertUnlocked'));
+    } else {
+      alert(t('promoInvalid'));
+    }
+  } catch (e) {
+    alert(t('promoError'));
   }
 }
 
@@ -499,6 +527,7 @@ function calcPro() {
     currentLang = (navigator.language && navigator.language.toLowerCase().indexOf('zh') === 0) ? 'zh' : 'en';
   }
   applyLang();
+  try { if (localStorage.getItem('fire_calc_unlocked') === '1') { unlocked = true; showPro(); } } catch(e) {}
 })();
 </script>
 </body>
