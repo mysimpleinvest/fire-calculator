@@ -147,9 +147,9 @@
     <div class="pro-item"><span class="lock">🔒</span> <span data-i18n="proItem2">通脹因素</span></div>
     <div class="pro-item"><span class="lock">🔒</span> <span data-i18n="proItem3">留俾後人嘅金額（可調）</span></div>
 
-    <input type="text" id="promoInput" maxlength="6" autocapitalize="characters" autocomplete="off" placeholder="優惠碼 / Promo code" style="width:100%; padding:11px 12px; border:1px solid rgba(255,255,255,.3); border-radius:8px; font-size:16px; margin-top:14px; box-sizing:border-box; text-align:center; letter-spacing:2px; text-transform:uppercase; background:rgba(255,255,255,.08); color:#fff;">
+    <input type="email" id="emailInput" autocomplete="email" placeholder="你的 email / Your email" style="width:100%; padding:11px 12px; border:1px solid rgba(255,255,255,.3); border-radius:8px; font-size:16px; margin-top:14px; box-sizing:border-box; text-align:center; background:rgba(255,255,255,.08); color:#fff;">
     <div class="pro-cta" onclick="unlock()" data-i18n="proCta">解鎖 Pro 版 →</div>
-    <p class="pro-price" data-i18n="proPrice">輸入優惠碼免費解鎖 · 12月16日前有效</p>
+    <p class="pro-price" data-i18n="proPrice">輸入 email 免費解鎖（測試期）</p>
   </div>
 
   <div id="unlockedNote" style="display:none;">
@@ -160,7 +160,6 @@
 <script>
 var unlocked = false;
 var REDEEM_URL = 'https://zwnxnvtjbhnendljckqt.supabase.co/functions/v1/redeem';
-var gatedMode = false;
 var calculated = false;
 var currentLang = 'zh';
 
@@ -210,8 +209,7 @@ var translations = {
     proItem2: '通脹因素',
     proItem3: '留俾後人嘅金額（可調）',
     proCta: '解鎖 Pro 版 →',
-    proPrice: '輸入優惠碼免費解鎖 · 12月16日前有效',
-    proPriceFree: '免費解鎖（測試期）',
+    proPrice: '輸入 email 免費解鎖（測試期）',
     rFuture: '退休時預計累積本金',
     rNeeded: '需要本金（退休後每年攞 4%、本金唔郁）',
     rDiff: '多出／尚欠',
@@ -237,9 +235,9 @@ var translations = {
     confirmUnlock: '解鎖 Pro 版（$28 一次過買斷，永久使用）？',
     alertUnlocked: '✅ 已解鎖！而家可以設定「預計壽命」「通脹」同「留俾後人金額」，撳「計一計」睇結果。',
     unlockedBadge: '✅ 你已解鎖 Pro 功能',
-    promoPrompt: '請輸入優惠碼',
-    promoInvalid: '優惠碼錯誤或已過期',
-    promoError: '連線失敗，請檢查網絡後再試'
+    emailPrompt: '請輸入 email',
+    emailInvalid: 'email 格式唔啱，請再輸入',
+    emailError: '連線失敗，請檢查網絡後再試'
   },
   en: {
     title: 'FIRE Calculator',
@@ -286,8 +284,7 @@ var translations = {
     proItem2: 'Inflation factor',
     proItem3: 'Amount to leave to heirs (adjustable)',
     proCta: 'Unlock Pro →',
-    proPrice: 'Enter promo code to unlock free · valid until Dec 16',
-    proPriceFree: 'Free unlock (testing period)',
+    proPrice: 'Enter your email to unlock free (testing)',
     rFuture: 'Projected principal at retirement',
     rNeeded: 'Principal needed (withdraw 4% a year, principal intact)',
     rDiff: 'Surplus / Shortfall',
@@ -313,9 +310,9 @@ var translations = {
     confirmUnlock: 'Unlock Pro ($28 one-time, lifetime)?',
     alertUnlocked: '✅ Unlocked! You can now set "Life Expectancy", "Inflation", and "Amount to Leave to Heirs", then tap "Calculate".',
     unlockedBadge: '✅ You have unlocked Pro features',
-    promoPrompt: 'Please enter a promo code',
-    promoInvalid: 'Invalid or expired promo code',
-    promoError: 'Connection failed, please try again'
+    emailPrompt: 'Please enter your email',
+    emailInvalid: 'Invalid email format, please try again',
+    emailError: 'Connection failed, please try again'
   }
 };
 
@@ -366,41 +363,29 @@ function showPro() {
   document.getElementById('proResult').style.display = 'block';
 }
 
-async function redeemCode(code, silent) {
+async function unlock() {
+  const input = document.getElementById('emailInput');
+  const email = (input ? input.value : '').trim();
+  if (!email) { alert(t('emailPrompt')); return; }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { alert(t('emailInvalid')); return; }
   try {
     const res = await fetch(REDEEM_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ code: code.trim() })
+      body: JSON.stringify({ email: email })
     });
     const data = await res.json();
     if (data.ok) {
       unlocked = true;
       try { localStorage.setItem('fire_calc_unlocked', '1'); } catch(e) {}
       showPro();
-      if (!silent) alert(t('alertUnlocked'));
-      return true;
+      alert(t('alertUnlocked'));
     } else {
-      if (!silent) alert(t('promoInvalid'));
-      return false;
+      alert(t('emailInvalid'));
     }
   } catch (e) {
-    if (!silent) alert(t('promoError'));
-    return false;
+    alert(t('emailError'));
   }
-}
-
-async function unlock() {
-  if (!gatedMode) {
-    unlocked = true;
-    try { localStorage.setItem('fire_calc_unlocked', '1'); } catch(e) {}
-    showPro();
-    return;
-  }
-  const input = document.getElementById('promoInput');
-  const code = (input ? input.value : '').trim();
-  if (!code) { alert(t('promoPrompt')); return; }
-  await redeemCode(code, false);
 }
 
 // 用薪金成長模型計累積本金（免費版同 Pro 版共用）
@@ -544,22 +529,6 @@ function calcPro() {
   }
   applyLang();
   try { if (localStorage.getItem('fire_calc_unlocked') === '1') { unlocked = true; showPro(); } } catch(e) {}
-  try {
-    const params = new URLSearchParams(window.location.search);
-    if (params.has('code')) {
-      gatedMode = true;
-      const urlCode = params.get('code');
-      if (urlCode) {
-        const input = document.getElementById('promoInput');
-        if (input) input.value = urlCode;
-        if (!unlocked) { redeemCode(urlCode, true); }
-      }
-    } else {
-      const input = document.getElementById('promoInput');
-      if (input) input.style.display = 'none';
-      document.querySelectorAll('[data-i18n="proPrice"]').forEach(function(el) { el.textContent = t('proPriceFree'); });
-    }
-  } catch(e) {}
 })();
 </script>
 </body>
