@@ -363,10 +363,7 @@ function showPro() {
   document.getElementById('proResult').style.display = 'block';
 }
 
-async function unlock() {
-  const input = document.getElementById('promoInput');
-  const code = (input ? input.value : '').trim();
-  if (!code) { alert(t('promoPrompt')); return; }
+async function redeemCode(code, silent) {
   try {
     const res = await fetch(REDEEM_URL, {
       method: 'POST',
@@ -378,13 +375,23 @@ async function unlock() {
       unlocked = true;
       try { localStorage.setItem('fire_calc_unlocked', '1'); } catch(e) {}
       showPro();
-      alert(t('alertUnlocked'));
+      if (!silent) alert(t('alertUnlocked'));
+      return true;
     } else {
-      alert(t('promoInvalid'));
+      if (!silent) alert(t('promoInvalid'));
+      return false;
     }
   } catch (e) {
-    alert(t('promoError'));
+    if (!silent) alert(t('promoError'));
+    return false;
   }
+}
+
+async function unlock() {
+  const input = document.getElementById('promoInput');
+  const code = (input ? input.value : '').trim();
+  if (!code) { alert(t('promoPrompt')); return; }
+  await redeemCode(code, false);
 }
 
 // 用薪金成長模型計累積本金（免費版同 Pro 版共用）
@@ -528,6 +535,11 @@ function calcPro() {
   }
   applyLang();
   try { if (localStorage.getItem('fire_calc_unlocked') === '1') { unlocked = true; showPro(); } } catch(e) {}
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const urlCode = params.get('code');
+    if (urlCode && !unlocked) { redeemCode(urlCode, true); }
+  } catch(e) {}
 })();
 </script>
 </body>
