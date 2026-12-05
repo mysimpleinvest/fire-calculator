@@ -45,6 +45,7 @@
   .hint { font-size:12px; color:#9ca3af; margin-top:14px; text-align:center; }
   .note { font-size:12px; color:#6b7280; background:#f9fafb; border-radius:8px; padding:10px; margin-top:10px; }
   .conclusion { background:#f0f9ff; border:1px solid #bfdbfe; border-radius:10px; padding:12px 14px; font-size:13px; margin-top:12px; }
+  .pro-why-note { background:#fffbeb; border:1px solid #fde68a; border-radius:10px; padding:12px 14px; font-size:13px; margin-top:12px; color:#78350f; }
 
   .pro-box { background:linear-gradient(135deg,#1e3a8a,#1a56db); border-radius:14px; padding:20px; margin-top:16px; color:#fff; }
   .pro-box h3 { margin:0 0 4px; font-size:17px; }
@@ -136,6 +137,7 @@
           <div class="row" style="border-top:1px dashed #d1d5db; margin-top:4px;"><span data-i18n="proPMT">🍽️ 食晒本金（留 $0）每年可攞</span><span class="val" id="rPMTPro"></span></div>
         </div>
         <div class="conclusion" id="rConclusion"></div>
+        <div class="pro-why-note" data-i18n-html="proWhyNote">💡 點解 Pro 需要嘅本金比免費版多？因為 Pro 計埋<b>通脹</b>＋<b>食到指定歲數</b>（開支逐年加價）；免費版「留本金」只係簡單 4% 法則、冇計通脹。數字大啲＝<b>更貼近現實</b>，唔係計錯。</div>
       </div>
     </div>
     <p class="hint" data-i18n="hintRule">「留本金」＝ 只攞 4% 回報，本金大致唔郁；「食本金」＝ 攞得更多，但本金會慢慢用晒（Pro 版）。</p>
@@ -230,7 +232,8 @@ var translations = {
     proVerdictNo: '⚠️ 差 ',
     conclZero: '💡 <b>食晒本金（留 $0）</b>：你唔使留錢俾後人，所以需要本金最少。但代價係：如果長命過 {age} 歲，就會冇錢。',
     conclLegacy: '💡 <b>留 {legacy} 俾後人</b>：你需要喺退休時多準備 {extra}（呢筆錢喺 {age} 歲時會連本帶利變成 {legacy}）。留得越多，需要本金越多。',
-    hintRule: '「留本金」＝ 只攞 4% 回報，本金大致唔郁；「食本金」＝ 攞得更多，但本金會慢慢用晒（Pro 版）。',
+    proWhyNote: '💡 點解 Pro 需要嘅本金比免費版多？因為 Pro 計埋<b>通脹</b>＋<b>食到指定歲數</b>（開支逐年加價）；免費版「留本金」只係簡單 4% 法則、冇計通脹。數字大啲＝<b>更貼近現實</b>，唔係計錯。',
+    hintRule: '「留本金」＝ 只攞 4% 回報、本金大致唔郁（簡單估算）；「食本金」＝ 計埋通脹、食到指定歲數、本金慢慢用晒（Pro，更貼近現實）。',
     alertFillAll: '請填齊所有數字',
     alertRetireAge: '退休年齡要大過現在年齡',
     alertFillPro: '請填齊 Pro 嘅壽命、通脹同遺產金額',
@@ -306,7 +309,8 @@ var translations = {
     proVerdictNo: '⚠️ Short by ',
     conclZero: '💡 <b>Spend all principal (leave $0)</b>: you don\'t need to leave money to heirs, so you need the least principal. But the trade-off: if you live past {age}, you will run out of money.',
     conclLegacy: '💡 <b>Leave {legacy} to heirs</b>: you need to prepare an extra {extra} at retirement (this grows to {legacy} by age {age}). The more you leave, the more principal you need.',
-    hintRule: '"Keep principal" = withdraw only 4%, principal roughly stays intact; "Spend down" = withdraw more, but principal gradually depletes (Pro).',
+    proWhyNote: '💡 Why does Pro need more principal than the free version? Because Pro includes <b>inflation</b> + <b>spending down to your chosen age</b> (expenses rise each year); the free "keep principal" is just the simple 4% rule with no inflation. A bigger number = <b>more realistic</b>, not a mistake.',
+    hintRule: '"Keep principal" = withdraw only 4%, principal roughly stays intact (simple estimate); "Spend down" = includes inflation, spending down to your chosen age, principal gradually depletes (Pro, more realistic).',
     alertFillAll: 'Please fill in all numbers',
     alertRetireAge: 'Retirement age must be greater than current age',
     alertFillPro: 'Please fill in Pro\'s life expectancy, inflation, and legacy amount',
