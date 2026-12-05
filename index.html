@@ -46,6 +46,13 @@
   .note { font-size:12px; color:#6b7280; background:#f9fafb; border-radius:8px; padding:10px; margin-top:10px; }
   .conclusion { background:#f0f9ff; border:1px solid #bfdbfe; border-radius:10px; padding:12px 14px; font-size:13px; margin-top:12px; }
   .pro-why-note { background:#fffbeb; border:1px solid #fde68a; border-radius:10px; padding:12px 14px; font-size:13px; margin-top:12px; color:#78350f; }
+  .compare-grid { display:grid; grid-template-columns:1.1fr 1fr 1fr; gap:1px; background:#e5e7eb; border:1px solid #e5e7eb; border-radius:10px; overflow:hidden; margin-top:12px; font-size:12.5px; }
+  .compare-grid > div { background:#fff; padding:8px 9px; text-align:center; }
+  .compare-grid .cmp-lbl { text-align:left; font-weight:700; color:#374151; background:#f9fafb; }
+  .compare-grid .cmp-head-free { background:#eff6ff; font-weight:700; color:#1e40af; }
+  .compare-grid .cmp-head-pro { background:#fffbeb; font-weight:700; color:#92400e; }
+  .compare-grid .cmp-val-free { color:#374151; }
+  .compare-grid .cmp-val-pro { color:#92400e; font-weight:700; }
 
   .pro-box { background:linear-gradient(135deg,#1e3a8a,#1a56db); border-radius:14px; padding:20px; margin-top:16px; color:#fff; }
   .pro-box h3 { margin:0 0 4px; font-size:17px; }
@@ -123,6 +130,7 @@
     <div class="result-card">
       <div class="verdict" id="verdict"></div>
       <div class="row"><span data-i18n="rFuture">退休時預計累積本金</span><span class="val" id="rFuture"></span></div>
+      <div class="row"><span data-i18n="rFinalSalary">退休時月薪（計埋加薪）</span><span class="val" id="rFinalSalary"></span></div>
       <div class="row"><span data-i18n="rNeeded">需要本金（退休後每年攞 4%、本金唔郁）</span><span class="val" id="rNeeded"></span></div>
       <div class="row"><span data-i18n="rDiff">多出／尚欠</span><span class="val" id="rDiff"></span></div>
       <div class="row" style="border-top:2px solid #e5e7eb; margin-top:6px;"><span data-i18n="rPassive">🎉 退休後每年可穩陣攞出（本金唔郁）</span><span class="val" id="rPassive"></span></div>
@@ -130,11 +138,20 @@
       <div class="note" id="rNote"></div>
 
       <div id="proResult" style="display:none;">
-        <div style="margin:16px 0 4px; font-size:13px; font-weight:700; color:#1a56db;" data-i18n="proHeader">── Pro：按你嘅遺產金額 ──</div>
-        <div class="pro-result">
-          <div class="row"><span id="rNeededProLbl"></span><span class="val" id="rNeededPro"></span></div>
-          <div class="row"><span data-i18n="proSituation">你嘅情況</span><span class="verdict-inline" id="rVerdictPro"></span></div>
-          <div class="row" style="border-top:1px dashed #d1d5db; margin-top:4px;"><span data-i18n="proPMT">🍽️ 食晒本金（留 $0）每年可攞</span><span class="val" id="rPMTPro"></span></div>
+        <div style="margin:16px 0 4px; font-size:13px; font-weight:700; color:#1a56db;" data-i18n="proHeader">── 對比：免費版 vs Pro ──</div>
+        <div class="compare-grid">
+          <div class="cmp-lbl"></div>
+          <div class="cmp-head-free" data-i18n="cmpFree">免費版（留本金）</div>
+          <div class="cmp-head-pro" data-i18n="cmpPro">Pro（食本金）</div>
+          <div class="cmp-lbl" data-i18n="cmpNeededLbl">需要本金</div>
+          <div class="cmp-val-free" id="cmpNeededBasic"></div>
+          <div class="cmp-val-pro" id="cmpNeededPro"></div>
+          <div class="cmp-lbl" data-i18n="cmpSituationLbl">你嘅情況</div>
+          <div class="cmp-val-free" id="cmpDiffBasic"></div>
+          <div class="cmp-val-pro" id="cmpVerdictPro"></div>
+          <div class="cmp-lbl" data-i18n="cmpWithdrawLbl">每年可攞</div>
+          <div class="cmp-val-free" id="cmpPassive"></div>
+          <div class="cmp-val-pro" id="cmpPMTPro"></div>
         </div>
         <div class="conclusion" id="rConclusion"></div>
         <div class="pro-why-note" data-i18n-html="proWhyNote">💡 點解 Pro 需要嘅本金比免費版多？因為 Pro 計埋<b>通脹</b>＋<b>食到指定歲數</b>（開支逐年加價）；免費版「留本金」只係簡單 4% 法則、冇計通脹。數字大啲＝<b>更貼近現實</b>，唔係計錯。</div>
@@ -216,6 +233,7 @@ var translations = {
     proPrice: '輸入 email 免費解鎖（測試期）',
     emailNote: '請用你真正擁有、常用嘅 email —— 日後 Pro 資格會綁定返呢個 email',
     rFuture: '退休時預計累積本金',
+    rFinalSalary: '退休時月薪（計埋加薪）',
     rNeeded: '需要本金（退休後每年攞 4%、本金唔郁）',
     rDiff: '多出／尚欠',
     rPassive: '🎉 退休後每年可穩陣攞出（本金唔郁）',
@@ -224,7 +242,12 @@ var translations = {
     verdictNo: '⚠️ 未夠，仲差 ',
     noteOk: '照目前計劃，留本金（4% 法則）角度你係夠嘅。',
     noteNo: '留本金角度仲差一截。可以諗：提高儲蓄率、延遲退休、提高回報率，或者——用 Pro 版睇下「食本金」會唔會慳啲。',
-    proHeader: '── Pro：按你嘅遺產金額 ──',
+    proHeader: '── 對比：免費版 vs Pro ──',
+    cmpFree: '免費版（留本金）',
+    cmpPro: 'Pro（食本金）',
+    cmpNeededLbl: '需要本金',
+    cmpSituationLbl: '你嘅情況',
+    cmpWithdrawLbl: '每年可攞',
     proNeededLbl: '需要本金（留 {legacy} 俾後人、食到 {age} 歲）',
     proSituation: '你嘅情況',
     proPMT: '🍽️ 食晒本金（留 $0）每年可攞',
@@ -293,6 +316,7 @@ var translations = {
     proPrice: 'Enter your email to unlock free (testing)',
     emailNote: 'Use an email you actually own — your future Pro access will be tied to it',
     rFuture: 'Projected principal at retirement',
+    rFinalSalary: 'Monthly salary at retirement (with raises)',
     rNeeded: 'Principal needed (withdraw 4% a year, principal intact)',
     rDiff: 'Surplus / Shortfall',
     rPassive: '🎉 Safe annual withdrawal (principal intact)',
@@ -301,7 +325,12 @@ var translations = {
     verdictNo: '⚠️ Not enough, short by ',
     noteOk: 'With your current plan, you are covered under the 4% (keep principal) approach.',
     noteNo: 'You are short under the keep-principal approach. Consider: raising your savings rate, retiring later, or increasing returns — or use Pro to see if "spending down principal" helps.',
-    proHeader: '── Pro: based on your legacy amount ──',
+    proHeader: '── Comparison: Free vs Pro ──',
+    cmpFree: 'Free (keep principal)',
+    cmpPro: 'Pro (spend down)',
+    cmpNeededLbl: 'Principal needed',
+    cmpSituationLbl: 'Your situation',
+    cmpWithdrawLbl: 'Annual withdrawal',
     proNeededLbl: 'Principal needed (leave {legacy} to heirs, live to {age})',
     proSituation: 'Your situation',
     proPMT: '🍽️ Annual amount if you spend all principal (leave $0)',
@@ -461,6 +490,7 @@ function renderResult() {
   const monthlyPassive=passive/12;
 
   document.getElementById('rFuture').textContent=fmt(future);
+  document.getElementById('rFinalSalary').textContent=fmt(startSalary * Math.pow(1 + salaryGrowth, retireAge - age));
   document.getElementById('rNeeded').textContent=fmt(neededBasic);
   document.getElementById('rDiff').textContent=fmt(diffBasic);
   document.getElementById('rPassive').textContent=fmt(passive);
@@ -494,18 +524,25 @@ function renderPro() {
   const salaryGrowth=parseFloat(document.getElementById('salaryGrowth').value)/100;
   const future = computeFuture(age, retireAge, asset, startSalary, savingsRate, salaryGrowth, rate);
 
+  // 免費版（留本金）數值
+  const neededBasic = expense/0.04;
+  const diffBasic = future - neededBasic;
+  const passive = future*0.04;
+
+  // Pro（食本金）數值
   const AF = rr===0 ? n : (1-Math.pow(1+rr,-n))/rr;
   const neededPro = expense * AF + legacyAmount * Math.pow(1+rr,-n);
-
-  document.getElementById('rNeededPro').textContent=fmt(neededPro);
-  document.getElementById('rNeededProLbl').textContent = t('proNeededLbl').replace('{legacy}', fmt(legacyAmount)).replace('{age}', lifeAge);
-
   const pmtPro = rr===0 ? future/n : future*rr/(1-Math.pow(1+rr,-n));
-  document.getElementById('rPMTPro').textContent=fmt(pmtPro);
 
-  const vP=document.getElementById('rVerdictPro');
-  if(future>=neededPro){vP.textContent=t('proVerdictOk');vP.className='verdict-inline good';}
-  else{vP.textContent=t('proVerdictNo')+fmt(neededPro-future);vP.className='verdict-inline bad';}
+  // 對比表
+  document.getElementById('cmpNeededBasic').textContent=fmt(neededBasic);
+  document.getElementById('cmpNeededPro').textContent=fmt(neededPro);
+  document.getElementById('cmpDiffBasic').textContent = diffBasic>=0 ? t('proVerdictOk') : t('proVerdictNo')+fmt(Math.abs(diffBasic));
+  document.getElementById('cmpDiffBasic').className = diffBasic>=0 ? 'cmp-val-free good' : 'cmp-val-free bad';
+  document.getElementById('cmpVerdictPro').textContent = future>=neededPro ? t('proVerdictOk') : t('proVerdictNo')+fmt(neededPro-future);
+  document.getElementById('cmpVerdictPro').className = future>=neededPro ? 'cmp-val-pro good' : 'cmp-val-pro bad';
+  document.getElementById('cmpPassive').textContent=fmt(passive);
+  document.getElementById('cmpPMTPro').textContent=fmt(pmtPro);
 
   const c=document.getElementById('rConclusion');
   if(legacyAmount===0){
