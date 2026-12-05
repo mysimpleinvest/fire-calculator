@@ -90,7 +90,6 @@
     <div class="section-title" data-i18n="secIncome">收入與儲蓄</div>
     <div class="field"><label data-i18n="startSalary">目前月薪</label><div class="field-hint" data-i18n="hintStartSalary">你而家每個月稅後（實際入袋）人工幾多</div><div class="field-row"><input id="startSalary" type="number" value="30000"><span class="unit" data-i18n="unitHKDMonth">港幣/月</span></div></div>
     <div class="field"><label data-i18n="savingsRate">儲蓄率</label><div class="field-hint" data-i18n="hintSavingsRate">每月儲起人工嘅幾多 %（20% = 月薪3萬儲6千）</div><div class="field-row"><input id="savingsRate" type="number" value="20" step="1"><span class="unit">%</span></div></div>
-    <div class="field"><label data-i18n="salaryGrowth">每年加薪</label><div class="field-hint" data-i18n="hintSalaryGrowth">每年人工升幾多 %（通常 2–5%）</div><div class="field-row"><input id="salaryGrowth" type="number" value="3" step="0.1"><span class="unit">%</span></div></div>
   </div>
 
   <div class="card">
@@ -118,6 +117,7 @@
   <div id="proSection">
     <div class="card">
       <div class="section-title"><span data-i18n="secPro">退休後 · Pro 進階</span> <span class="pro-tag">PRO</span></div>
+      <div class="field"><label data-i18n="salaryGrowth">每年加薪</label><div class="field-hint" data-i18n="hintSalaryGrowth">每年人工升幾多 %（通常 2–5%）</div><div class="field-row"><input id="salaryGrowth" type="number" value="3" step="0.1"><span class="unit">%</span></div></div>
       <div class="field"><label data-i18n="lifeAge">預計壽命</label><div class="field-hint" data-i18n="hintLifeAge">你預計活到幾多歲</div><div class="field-row"><input id="lifeAge" type="number" value="90"><span class="unit" data-i18n="unitYears">歲</span></div></div>
       <div class="field"><label data-i18n="inflation">通脹率</label><div class="field-hint" data-i18n="hintInflation">退休後每年物價升幾多 %</div><div class="field-row"><input id="inflation" type="number" value="2.5" step="0.1"><span class="unit">%</span></div></div>
       <div class="field"><label data-i18n="legacyAmount">留俾後人嘅金額</label><div class="field-hint" data-i18n="hintLegacy">你想留幾多錢俾後人（填 0 = 食晒本金）</div><div class="field-row"><input id="legacyAmount" type="number" value="0"><span class="unit" data-i18n="unitHKD">港幣</span></div></div>
@@ -130,7 +130,6 @@
     <div class="result-card">
       <div class="verdict" id="verdict"></div>
       <div class="row"><span data-i18n="rFuture">退休時預計累積本金</span><span class="val" id="rFuture"></span></div>
-      <div class="row"><span data-i18n="rFinalSalary">退休時月薪（計埋加薪）</span><span class="val" id="rFinalSalary"></span></div>
       <div class="row"><span data-i18n="rNeeded">需要本金（退休後每年攞 4%、本金唔郁）</span><span class="val" id="rNeeded"></span></div>
       <div class="row"><span data-i18n="rDiff">多出／尚欠</span><span class="val" id="rDiff"></span></div>
       <div class="row" style="border-top:2px solid #e5e7eb; margin-top:6px;"><span data-i18n="rPassive">🎉 退休後每年可穩陣攞出（本金唔郁）</span><span class="val" id="rPassive"></span></div>
@@ -142,8 +141,23 @@
         <div style="margin:16px 0 4px; font-size:13px; font-weight:700; color:#1a56db;" data-i18n="proHeader">── 對比：免費版 vs Pro ──</div>
         <div class="compare-grid">
           <div class="cmp-lbl"></div>
-          <div class="cmp-head-free" data-i18n="cmpFree">免費版（留本金）</div>
-          <div class="cmp-head-pro" data-i18n="cmpPro">Pro（食本金）</div>
+          <div class="cmp-head-free" data-i18n="cmpFree">免費版</div>
+          <div class="cmp-head-pro" data-i18n="cmpPro">Pro</div>
+          <div class="cmp-lbl" data-i18n="cmpSalaryLbl">目前月薪</div>
+          <div class="cmp-val-free" id="cmpSalaryFree"></div>
+          <div class="cmp-val-pro" id="cmpSalaryPro"></div>
+          <div class="cmp-lbl" data-i18n="cmpGrowthLbl">每年加薪</div>
+          <div class="cmp-val-free">—</div>
+          <div class="cmp-val-pro" id="cmpGrowthPro"></div>
+          <div class="cmp-lbl" data-i18n="cmpFinalLbl">退休時月薪</div>
+          <div class="cmp-val-free">—</div>
+          <div class="cmp-val-pro" id="cmpFinalPro"></div>
+          <div class="cmp-lbl" data-i18n="cmpInflLbl">通脹</div>
+          <div class="cmp-val-free">—</div>
+          <div class="cmp-val-pro" id="cmpInflPro"></div>
+          <div class="cmp-lbl" data-i18n="cmpLifeLbl">預計壽命</div>
+          <div class="cmp-val-free" data-i18n="cmpLifeFree">75 歲</div>
+          <div class="cmp-val-pro" id="cmpLifePro"></div>
           <div class="cmp-lbl" data-i18n="cmpNeededLbl">需要本金</div>
           <div class="cmp-val-free" id="cmpNeededBasic"></div>
           <div class="cmp-val-pro" id="cmpNeededPro"></div>
@@ -245,8 +259,14 @@ var translations = {
     noteNo: '留本金角度仲差一截。可以諗：提高儲蓄率、延遲退休、提高回報率，或者——用 Pro 版睇下「食本金」會唔會慳啲。',
     freeAssumption: '⚠️ 免費版假設你活到 <b>75 歲</b>（冇加薪、冇通脹）。想按你自己嘅壽命＋加薪＋通脹計 → 用 <b>Pro 版</b>。',
     proHeader: '── 對比：免費版 vs Pro ──',
-    cmpFree: '免費版（留本金）',
-    cmpPro: 'Pro（食本金）',
+    cmpFree: '免費版',
+    cmpPro: 'Pro',
+    cmpSalaryLbl: '目前月薪',
+    cmpGrowthLbl: '每年加薪',
+    cmpFinalLbl: '退休時月薪',
+    cmpInflLbl: '通脹',
+    cmpLifeLbl: '預計壽命',
+    cmpLifeFree: '75 歲',
     cmpNeededLbl: '需要本金',
     cmpSituationLbl: '你嘅情況',
     cmpWithdrawLbl: '每年可攞',
@@ -329,8 +349,14 @@ var translations = {
     noteNo: 'You are short under the keep-principal approach. Consider: raising your savings rate, retiring later, or increasing returns — or use Pro to see if "spending down principal" helps.',
     freeAssumption: '⚠️ Free assumes you live to <b>75</b> (no raises, no inflation). To plan with your own life expectancy + raises + inflation → use <b>Pro</b>.',
     proHeader: '── Comparison: Free vs Pro ──',
-    cmpFree: 'Free (keep principal)',
-    cmpPro: 'Pro (spend down)',
+    cmpFree: 'Free',
+    cmpPro: 'Pro',
+    cmpSalaryLbl: 'Current salary',
+    cmpGrowthLbl: 'Annual raise',
+    cmpFinalLbl: 'Salary at retirement',
+    cmpInflLbl: 'Inflation',
+    cmpLifeLbl: 'Life expectancy',
+    cmpLifeFree: '75 yrs',
     cmpNeededLbl: 'Principal needed',
     cmpSituationLbl: 'Your situation',
     cmpWithdrawLbl: 'Annual withdrawal',
@@ -483,7 +509,7 @@ function renderResult() {
 
   const rate=ratePct/100;
   const savingsRate=savingsRatePct/100;
-  const salaryGrowth=salaryGrowthPct/100;
+  const salaryGrowth = unlocked ? salaryGrowthPct/100 : 0;
   const expense=expenseMonthly*12;
 
   const future = computeFuture(age, retireAge, asset, startSalary, savingsRate, salaryGrowth, rate);
@@ -493,7 +519,6 @@ function renderResult() {
   const monthlyPassive=passive/12;
 
   document.getElementById('rFuture').textContent=fmt(future);
-  document.getElementById('rFinalSalary').textContent=fmt(startSalary * Math.pow(1 + salaryGrowth, retireAge - age));
   document.getElementById('rNeeded').textContent=fmt(neededBasic);
   document.getElementById('rDiff').textContent=fmt(diffBasic);
   document.getElementById('rPassive').textContent=fmt(passive);
@@ -524,7 +549,8 @@ function renderPro() {
   const asset=parseFloat(document.getElementById('asset').value);
   const startSalary=parseFloat(document.getElementById('startSalary').value);
   const savingsRate=parseFloat(document.getElementById('savingsRate').value)/100;
-  const salaryGrowth=parseFloat(document.getElementById('salaryGrowth').value)/100;
+  const salaryGrowthPct=parseFloat(document.getElementById('salaryGrowth').value);
+  const salaryGrowth=salaryGrowthPct/100;
   const future = computeFuture(age, retireAge, asset, startSalary, savingsRate, salaryGrowth, rate);
 
   // 免費版（留本金）數值
@@ -538,6 +564,12 @@ function renderPro() {
   const pmtPro = rr===0 ? future/n : future*rr/(1-Math.pow(1+rr,-n));
 
   // 對比表
+  document.getElementById('cmpSalaryFree').textContent=fmt(startSalary);
+  document.getElementById('cmpSalaryPro').textContent=fmt(startSalary);
+  document.getElementById('cmpGrowthPro').textContent=salaryGrowthPct+'%';
+  document.getElementById('cmpFinalPro').textContent=fmt(startSalary*Math.pow(1+salaryGrowth, retireAge-age));
+  document.getElementById('cmpInflPro').textContent=inflationPct+'%';
+  document.getElementById('cmpLifePro').textContent=lifeAge+' '+t('unitYears');
   document.getElementById('cmpNeededBasic').textContent=fmt(neededBasic);
   document.getElementById('cmpNeededPro').textContent=fmt(neededPro);
   document.getElementById('cmpDiffBasic').textContent = diffBasic>=0 ? t('proVerdictOk') : t('proVerdictNo')+fmt(Math.abs(diffBasic));
